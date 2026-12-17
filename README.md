@@ -11,20 +11,15 @@ on the stimulation PC.
 
 ## Install instruction
 
-If installed with [uv](https://docs.astral.sh/uv/), psychopy, wxPython and pylink will
-correctly get fetched.
+With [uv](https://docs.astral.sh/uv/), from a clone:
 
 ```
-uv pip install git+https://github.com/fcbg-platforms/eyelink-track
+uv sync --python 3.10
 ```
 
 ## Requirements
 
-Requires python 3.10 and the `pylink` library.
-
-```
-python -m pip install --index-url=https://pypi.sr-support.com sr-research-pylink
-```
+Requires python 3.10 and the `pylink` library, `sr-research-pylink` on PyPI.
 
 On Linux, PsychoPy requires:
 - APT libraries
@@ -41,12 +36,10 @@ sudo usermod -a -G psychopy $USER
 sudo nano /etc/security/limits.d/99-psychopylimits.conf
 
     @psychopy   -  nice       -20
-    @psychopy   -  rtprio     50
+    @psychopy   -  rtprio     99
     @psychopy   -  memlock    unlimited
 ```
 
 c.f. https://www.thegeekdiary.com/understanding-etc-security-limits-conf-file-to-set-ulimit/
-for additional information on `ulimit`.
-
-PsychoPy requires wxPython, which can be difficult to compile from source on linux.
-Wheels are available here: https://extras.wxpython.org/wxPython4/extras/linux/gtk3/
+for additional information on `ulimit`. `rtprio` is 99 because `pylink` asks for the
+maximum real-time priority.

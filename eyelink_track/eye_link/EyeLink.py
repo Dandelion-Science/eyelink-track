@@ -10,6 +10,7 @@ from psychopy.visual import TextStim, Window
 
 from ..config import FOREGROUND_COLOR, HOST_IP, SCREEN_KWARGS
 from ..utils._checks import check_type, ensure_int, ensure_path
+from ..utils._fixes import place_fullscreen_on_screen
 from ..utils.logs import logger
 from .EyeLinkCoreGraphicsPsychoPy import EyeLinkCoreGraphicsPsychoPy
 
@@ -132,6 +133,7 @@ class Eyelink:
         # Step 4: set up a graphics environment for calibration
         SCREEN_KWARGS["screen"] = 0 if screen is None else screen
         SCREEN_KWARGS["size"] = resolution if resolution is not None else (1920, 1080)
+        place_fullscreen_on_screen()
         self.win = Window(units="pix", **SCREEN_KWARGS)
 
         # get the native screen resolution used by PsychoPy
