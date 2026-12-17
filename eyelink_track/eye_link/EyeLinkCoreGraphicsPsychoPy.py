@@ -451,7 +451,8 @@ class EyeLinkCoreGraphicsPsychoPy(pylink.EyeLinkCustomDisplay):
 
         state = self._mouse.getPressed()[0]
 
-        return ((mX, mY), state)
+        # pylink 2.2 takes int coordinates only; getPos() gives numpy floats
+        return ((int(mX), int(mY)), state)
 
     def get_input_key(self):
         """This function will be constantly pooled.
